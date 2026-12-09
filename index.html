@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Portofolio — Eufemia da Costa do Nascimento</title>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<title>Portfolio — Eufemia da Costa do Nascimento</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
   :root {
     --bg: #f5f1ec;
@@ -26,7 +26,7 @@
   }
 
   .container {
-    max-width: 780px;
+    max-width: 720px;
     margin: 0 auto;
     padding: 80px 24px;
   }
@@ -34,7 +34,7 @@
   /* ===== HEADER ===== */
   header {
     text-align: center;
-    margin-bottom: 72px;
+    margin-bottom: 64px;
   }
 
   .avatar {
@@ -54,7 +54,7 @@
 
   h1 {
     font-family: 'Playfair Display', serif;
-    font-size: 42px;
+    font-size: 40px;
     font-weight: 700;
     letter-spacing: -0.5px;
     margin-bottom: 8px;
@@ -62,7 +62,7 @@
 
   .tagline {
     color: var(--muted);
-    font-size: 15px;
+    font-size: 14px;
     letter-spacing: 2px;
     text-transform: uppercase;
     font-weight: 300;
@@ -70,12 +70,12 @@
 
   /* ===== SECTION ===== */
   section {
-    margin-bottom: 56px;
+    margin-bottom: 48px;
   }
 
   h2 {
     font-family: 'Playfair Display', serif;
-    font-size: 22px;
+    font-size: 20px;
     font-weight: 500;
     margin-bottom: 20px;
     padding-bottom: 12px;
@@ -98,52 +98,71 @@
     font-size: 15.5px;
   }
 
-  /* ===== PROJECT CARDS ===== */
-  .grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 20px;
+  /* ===== ABOUT & EDU LIST ===== */
+  .info-list {
+    list-style: none;
   }
 
-  .card {
+  .info-list li {
+    font-size: 15px;
+    color: #4a4a4a;
+    padding: 10px 0;
+    border-bottom: 1px dashed var(--line);
+  }
+
+  .info-list li:last-child {
+    border-bottom: none;
+  }
+
+  .info-list strong {
+    color: var(--ink);
+    font-weight: 500;
+  }
+
+  /* ===== QUOTE / MOTTO ===== */
+  .quote {
     background: var(--card);
     border: 1px solid var(--line);
-    border-radius: 16px;
-    padding: 26px 22px;
-    transition: all 0.35s ease;
-    text-decoration: none;
-    color: inherit;
-    display: block;
-  }
-
-  .card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 16px 32px rgba(0,0,0,0.06);
-    border-color: var(--accent);
-  }
-
-  .card h3 {
+    border-left: 4px solid var(--accent);
+    border-radius: 12px;
+    padding: 28px 26px;
+    position: relative;
     font-family: 'Playfair Display', serif;
-    font-size: 18px;
-    margin-bottom: 6px;
-    font-weight: 600;
+    font-style: italic;
+    font-size: 17px;
+    color: #3d3d3d;
+    line-height: 1.8;
   }
 
-  .card p {
-    font-size: 13.5px;
-    color: var(--muted);
-    line-height: 1.5;
-  }
-
-  .tag {
-    display: inline-block;
-    font-size: 11px;
+  .quote::before {
+    content: '“';
+    position: absolute;
+    top: 4px;
+    left: 14px;
+    font-size: 48px;
     color: var(--accent);
-    background: rgba(176, 137, 104, 0.1);
-    padding: 3px 10px;
-    border-radius: 20px;
+    opacity: 0.35;
+    font-family: 'Playfair Display', serif;
+    line-height: 1;
+  }
+
+  .quote p {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 17px;
+    color: #3d3d3d;
+  }
+
+  .quote span {
+    display: block;
     margin-top: 12px;
-    letter-spacing: 0.5px;
+    font-family: 'Inter', sans-serif;
+    font-style: normal;
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-align: right;
   }
 
   /* ===== SKILLS ===== */
@@ -215,8 +234,9 @@
   /* ===== RESPONSIVE ===== */
   @media (max-width: 520px) {
     .container { padding: 56px 20px; }
-    h1 { font-size: 32px; }
+    h1 { font-size: 30px; }
     .avatar { width: 96px; height: 96px; font-size: 34px; }
+    .quote { padding: 22px 20px; }
   }
 </style>
 </head>
@@ -226,51 +246,55 @@
 
   <!-- HEADER -->
   <header>
-    <div class="avatar">N</div>
-    <h1>Eufemia da Costa do Nascimento</h1>
-    <p class="tagline">Frontend Developer & Designer</p>
+    <div class="avatar">E</div>
+    <h1>Eufemia da Costa</h1>
+    <p class="tagline">Student & Aspiring Web Developer</p>
   </header>
 
-  <!-- TENTANG -->
+  <!-- ABOUT ME -->
   <section>
     <h2>About Me</h2>
     <p>
-     I'm Student from INSTITUTO PROFESSIONAL DE CANOSSA
+      I am a student at Instituto Profissional de Canossa with a growing passion
+      for web development and design. I enjoy building simple, clean, and meaningful
+      digital experiences while continuously learning new skills along the way.
+    </p>
   </section>
 
-  <!-- PROYEK -->
+  <!-- EDUCATION -->
   <section>
-    <h2>Moto</h2>
-    <div class="grid">
-      <a href="#" class="card">
-        <h3>Gracefull</h3>
-        <p>Titulu ne'ebe hau hetan agora, la'os hau nia esforsu rasik maibe rezultadu husi hau nia inan aman nia nia esfosu.</p>
-        <span class="tag">Web Design</span>
-      </a>
-      <a href="#" class="card">
-        <h3>Taskly</h3>
-        <p>Aplikasi manajemen tugas sederhana dengan UI minimalis dan tema terang.</p>
-        <span class="tag">Web App</span>
-      </a>
-      <a href="#" class="card">
-        <h3>Baca & Co</h3>
-        <p>Platform review buku dengan layout editorial dan koleksi kurasi personal.</p>
-        <span class="tag">UI/UX</span>
-      </a>
+    <h2>Education</h2>
+    <ul class="info-list">
+      <li>
+        <strong>Instituto Profissional de Canossa</strong><br>
+        Information Technology · Currently Enrolled
+      </li>
+    </ul>
+  </section>
+
+  <!-- MOTTO -->
+  <section>
+    <h2>Motto</h2>
+    <div class="quote">
+      <p>
+        Titulu ne'ebé ha'u hetan agora, la'ós ha'u nia esforsu rasik, maibé rezultadu
+        husi ha'u nia inan-aman nia esforsu.
+      </p>
+      <span>— A reminder of gratitude</span>
     </div>
   </section>
 
   <!-- SKILLS -->
   <section>
-    <h2>Keahlian</h2>
+    <h2>Skills</h2>
     <div class="skills">
       <span>HTML</span>
       <span>CSS</span>
       <span>JavaScript</span>
       <span>Figma</span>
-      <span>React</span>
-      <span>Tailwind</span>
       <span>UI Design</span>
+      <span>Tailwind</span>
+      <span>React</span>
     </div>
   </section>
 
@@ -282,7 +306,7 @@
       <a href="#" target="_blank">GitHub</a>
       <a href="#" target="_blank">LinkedIn</a>
     </div>
-    <p class="copy">© 2026 Eufemia da Costa — halo ho Domin rawrrrrr ♡</p>
+    <p class="copy">© 2026 Eufemia da Costa — With gratitude and love ♡</p>
   </footer>
 
 </div>
