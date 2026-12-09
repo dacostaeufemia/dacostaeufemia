@@ -1,10 +1,291 @@
 <!DOCTYPE html>
-<html>
+<html lang="id">
 <head>
-	<title>Eufemia Web page</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portofolio — Eufemia da Costa do Nascimento</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f5f1ec;
+    --card: #ffffff;
+    --ink: #2a2a2a;
+    --muted: #8a8278;
+    --accent: #b08968;
+    --line: #e8e1d7;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .container {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 80px 24px;
+  }
+
+  /* ===== HEADER ===== */
+  header {
+    text-align: center;
+    margin-bottom: 72px;
+  }
+
+  .avatar {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #d9c2a8, #b08968);
+    margin: 0 auto 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 42px;
+    color: #fff;
+    box-shadow: 0 12px 32px rgba(176, 137, 104, 0.25);
+  }
+
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 42px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    margin-bottom: 8px;
+  }
+
+  .tagline {
+    color: var(--muted);
+    font-size: 15px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 300;
+  }
+
+  /* ===== SECTION ===== */
+  section {
+    margin-bottom: 56px;
+  }
+
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 500;
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  h2::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    background: var(--accent);
+    border-radius: 50%;
+  }
+
+  p {
+    color: #4a4a4a;
+    font-size: 15.5px;
+  }
+
+  /* ===== PROJECT CARDS ===== */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+  }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 26px 22px;
+    transition: all 0.35s ease;
+    text-decoration: none;
+    color: inherit;
+    display: block;
+  }
+
+  .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 32px rgba(0,0,0,0.06);
+    border-color: var(--accent);
+  }
+
+  .card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    margin-bottom: 6px;
+    font-weight: 600;
+  }
+
+  .card p {
+    font-size: 13.5px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  .tag {
+    display: inline-block;
+    font-size: 11px;
+    color: var(--accent);
+    background: rgba(176, 137, 104, 0.1);
+    padding: 3px 10px;
+    border-radius: 20px;
+    margin-top: 12px;
+    letter-spacing: 0.5px;
+  }
+
+  /* ===== SKILLS ===== */
+  .skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .skills span {
+    background: var(--card);
+    border: 1px solid var(--line);
+    padding: 8px 18px;
+    border-radius: 30px;
+    font-size: 13.5px;
+    color: var(--ink);
+    transition: all 0.25s ease;
+  }
+
+  .skills span:hover {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+  }
+
+  /* ===== FOOTER ===== */
+  footer {
+    text-align: center;
+    padding-top: 32px;
+    border-top: 1px solid var(--line);
+  }
+
+  .links {
+    display: flex;
+    justify-content: center;
+    gap: 28px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+  }
+
+  .links a {
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 14px;
+    position: relative;
+    transition: color 0.25s;
+  }
+
+  .links a::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background: var(--accent);
+    transition: width 0.3s ease;
+  }
+
+  .links a:hover { color: var(--accent); }
+  .links a:hover::after { width: 100%; }
+
+  .copy {
+    font-size: 12.5px;
+    color: var(--muted);
+    letter-spacing: 0.3px;
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 520px) {
+    .container { padding: 56px 20px; }
+    h1 { font-size: 32px; }
+    .avatar { width: 96px; height: 96px; font-size: 34px; }
+  }
+</style>
 </head>
 <body>
-<h1>Welcome to my web page</h1>
-<h2>I am Eufemia</h2>
+
+<div class="container">
+
+  <!-- HEADER -->
+  <header>
+    <div class="avatar">N</div>
+    <h1>Namamu</h1>
+    <p class="tagline">Frontend Developer & Designer</p>
+  </header>
+
+  <!-- TENTANG -->
+  <section>
+    <h2>About Me</h2>
+    <p>
+     I'm Student from INSTITUTO PROFESSIONAL DE CANOSSA
+  </section>
+
+  <!-- PROYEK -->
+  <section>
+    <h2>Moto</h2>
+    <div class="grid">
+      <a href="#" class="card">
+        <h3>Gracefull</h3>
+        <p>Titulu ne'ebe hau hetan agora, la'os hau nia esforsu rasik maibe rezultadu husi hau nia inan aman nia nia esfosu.</p>
+        <span class="tag">Web Design</span>
+      </a>
+      <a href="#" class="card">
+        <h3>Taskly</h3>
+        <p>Aplikasi manajemen tugas sederhana dengan UI minimalis dan tema terang.</p>
+        <span class="tag">Web App</span>
+      </a>
+      <a href="#" class="card">
+        <h3>Baca & Co</h3>
+        <p>Platform review buku dengan layout editorial dan koleksi kurasi personal.</p>
+        <span class="tag">UI/UX</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section>
+    <h2>Keahlian</h2>
+    <div class="skills">
+      <span>HTML</span>
+      <span>CSS</span>
+      <span>JavaScript</span>
+      <span>Figma</span>
+      <span>React</span>
+      <span>Tailwind</span>
+      <span>UI Design</span>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="links">
+      <a href="mailto:email@kamu.com">Email</a>
+      <a href="#" target="_blank">Instagram</a>
+      <a href="#" target="_blank">GitHub</a>
+      <a href="#" target="_blank">LinkedIn</a>
+    </div>
+    <p class="copy">© 2026 Eufemia da Costa — halo ho Domin rawrrrrr ♡</p>
+  </footer>
+
+</div>
+
 </body>
 </html>
